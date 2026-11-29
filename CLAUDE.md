@@ -54,7 +54,7 @@ The plugin has two layers that work together.
 **JavaScript (`src/index.js`)** — React Gutenberg block (compiled to `build/`, loaded through `editorScript` in `block.json`; `enqueue_block_editor_assets()` only adds the translations to that handle):
 - `save: () => null` — the block is server-side rendered; the block only stores attributes and shows a shortcode preview in the editor.
 - Fetches available albums via the REST API on mount. "Single album" is a `ComboboxControl` (search by name or date, newest albums first), "Multiple albums" a searchable checkbox list that can be sorted newest first or A–Z (only the list in the editor; not saved). Old `show` values are read with their new names (`normalizeShow()`).
-- Icon: `src/icon.js`, after the plugin icon.
+- Icon: `src/icon.js`, after the plugin icon. `block.json` carries the same SVG as a string, because WordPress.org shows that one in the "Blocks" list of the plugin page (after `wp_kses` with its own list of SVG tags: keep to `svg` and `rect`, or check that list); the editor uses the one from `src/icon.js`. Tests compare the two.
 
 **Frontend JS (`assets/js/gallery.js`)** — loaded only on pages with a gallery: `enqueue_scripts()` checks the post content for the shortcode or block, and `render_gallery()` enqueues it as well (galleries in patterns, widgets or templates; block themes render content before `wp_head`). Needs GLightbox, not jQuery.
 - Initialises GLightbox (from `assets/glightbox/`).

@@ -1,5 +1,8 @@
 /**
  * Block icon: the plugin icon (a frame with a grid of tiles) at 24×24.
+ *
+ * block.json carries the same SVG as a string, for the "Blocks" list on the WordPress.org plugin
+ * page; the editor uses this one. Change both together (tests/unit.php compares them).
  */
 const TEAL = '#3a969f';
 const NAVY = '#3b556e';

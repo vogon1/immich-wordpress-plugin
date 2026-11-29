@@ -68,6 +68,22 @@ gfi_test_check($r, 'block.json, package.json and readme.txt carry the plugin ver
     $block_version === $header_version && $package_version === $header_version && ($stable[1] ?? '') === $header_version,
     "header $header_version, block.json $block_version, package.json $package_version, Stable tag " . ($stable[1] ?? '?'));
 
+// The block icon in block.json is shown on the WordPress.org plugin page, after wp_kses with the
+// plugin directory's list of SVG tags; all 13 shapes and their colours must survive it.
+$block_icon = json_decode(file_get_contents($plugin_dir . '/block.json'), true)['icon'] ?? '';
+$wporg_svg = [
+    'svg'  => ['xmlns' => true, 'width' => true, 'height' => true, 'viewbox' => true, 'role' => true, 'aria-hidden' => true, 'focusable' => true],
+    'rect' => ['x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true, 'ry' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true],
+];
+// wp_kses writes attribute names in lower case (the browser's HTML parser restores viewBox) and
+// adds a space before "/>"; compare what is left after undoing that.
+$kept = wp_kses($block_icon, $wporg_svg);
+$normal = function ($svg) {
+    return str_replace(' />', '/>', strtolower($svg));
+};
+gfi_test_check($r, 'block.json has the SVG block icon, intact after the WordPress.org filter',
+    strpos($block_icon, '<svg ') === 0 && substr_count($kept, '<rect') === 13 && $normal($kept) === $normal($block_icon), $kept);
+
 // --- Settings ------------------------------------------------------------------------
 
 // The API key field is always empty on the settings page, so saving must keep the saved key.

@@ -419,6 +419,15 @@ async function editorTests( browser, check, setSection, baseUrl ) {
 		const blockIcon = wp.blocks.getBlockType( 'gallery-for-immich/gallery' ).icon;
 		return !! ( blockIcon && blockIcon.src && blockIcon.src.type === 'svg' );
 	} ) );
+	// block.json carries a copy of the icon for WordPress.org; it must draw the same shapes.
+	const iconShapes = await page.evaluate( async ( url ) => {
+		const shapes = ( markup ) => [ ...new DOMParser().parseFromString( markup, 'image/svg+xml' ).querySelectorAll( 'rect' ) ]
+			.map( ( el ) => [ 'x', 'y', 'width', 'height', 'rx', 'fill', 'stroke' ].map( ( a ) => el.getAttribute( a ) ).join( ' ' ) );
+		const editor = wp.element.renderToString( wp.blocks.getBlockType( 'gallery-for-immich/gallery' ).icon.src );
+		const json = ( await ( await fetch( url ) ).json() ).icon;
+		return { editor: shapes( editor ), json: shapes( json ) };
+	}, `${ baseUrl }/wp-content/plugins/gallery-for-immich/block.json` );
+	check( 'block.json has the same icon as the editor', iconShapes.editor.length === 13 && JSON.stringify( iconShapes.editor ) === JSON.stringify( iconShapes.json ), JSON.stringify( iconShapes ).slice( 0, 300 ) );
 
 	// The REST endpoint gives the date of each album's newest photo, for sorting.
 	const restAlbums = await page.evaluate( () => wp.apiFetch( { path: '/gallery-for-immich/v1/albums' } ).then( ( d ) => d.albums ) );

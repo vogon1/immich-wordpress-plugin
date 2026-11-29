@@ -5,7 +5,7 @@
 	"version": "0.11.0",
 	"title": "Gallery for Immich",
 	"category": "media",
-	"icon": "format-gallery",
+	"icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><rect x=\"1.75\" y=\"3.25\" width=\"20.5\" height=\"17.5\" rx=\"3\" fill=\"none\" stroke=\"#3b556e\" stroke-width=\"1.5\"/><rect x=\"4.25\" y=\"5.875\" width=\"3.5\" height=\"3.75\" rx=\"0.75\" fill=\"#3a969f\"/><rect x=\"8.25\" y=\"5.875\" width=\"3.5\" height=\"3.75\" rx=\"0.75\" fill=\"#3a969f\"/><rect x=\"12.25\" y=\"5.875\" width=\"3.5\" height=\"3.75\" rx=\"0.75\" fill=\"#3b556e\"/><rect x=\"16.25\" y=\"5.875\" width=\"3.5\" height=\"3.75\" rx=\"0.75\" fill=\"#3b556e\"/><rect x=\"4.25\" y=\"10.125\" width=\"3.5\" height=\"3.75\" rx=\"0.75\" fill=\"#95c7c6\"/><rect x=\"8.25\" y=\"10.125\" width=\"3.5\" height=\"3.75\" rx=\"0.75\" fill=\"#3b556e\"/><rect x=\"12.25\" y=\"10.125\" width=\"3.5\" height=\"3.75\" rx=\"0.75\" fill=\"#3a969f\"/><rect x=\"16.25\" y=\"10.125\" width=\"3.5\" height=\"3.75\" rx=\"0.75\" fill=\"#3b556e\"/><rect x=\"4.25\" y=\"14.375\" width=\"3.5\" height=\"3.75\" rx=\"0.75\" fill=\"#3b556e\"/><rect x=\"8.25\" y=\"14.375\" width=\"3.5\" height=\"3.75\" rx=\"0.75\" fill=\"#3b556e\"/><rect x=\"12.25\" y=\"14.375\" width=\"3.5\" height=\"3.75\" rx=\"0.75\" fill=\"#95c7c6\"/><rect x=\"16.25\" y=\"14.375\" width=\"3.5\" height=\"3.75\" rx=\"0.75\" fill=\"#3b556e\"/></svg>",
 	"description": "Display Immich albums and single photos with lightbox, sorting, alignment, and link behavior.",
 	"keywords": ["gallery", "photos", "immich", "images"],
 	"textdomain": "gallery-for-immich",
