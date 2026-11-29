@@ -10,6 +10,7 @@
 
 # Build tools
 /package.json
+/babel.config.js
 /package-lock.json
 /build-release.sh
 /clean-build

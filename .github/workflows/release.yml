@@ -28,7 +28,14 @@ jobs:
             composer install --no-dev --optimize-autoloader
           fi
 
-      # 3. (optioneel) Installeer JS dependencies en bouw
+      # 3. Node as on the development machine: @wordpress/scripts 35 needs Node 20.19+,
+      #    @wordpress/env 12 Node 22.13+.
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # 4. (optioneel) Installeer JS dependencies en bouw
       - name: Build JS/CSS
         working-directory: gallery-for-immich
         run: |
@@ -37,7 +44,7 @@ jobs:
             npm run build
           fi
 
-      # 4. Maak ZIP van de pluginmap (volgens .distignore)
+      # 5. Maak ZIP van de pluginmap (volgens .distignore)
       - name: Build ZIP
         run: |
           PLUGIN_SLUG="gallery-for-immich"
@@ -57,7 +64,7 @@ jobs:
           mkdir dist
           mv ${PLUGIN_SLUG}.zip dist/
 
-      # 5. Upload ZIP naar de GitHub Release
+      # 6. Upload ZIP naar de GitHub Release
       - name: Upload release asset
         uses: softprops/action-gh-release@v3
         with:

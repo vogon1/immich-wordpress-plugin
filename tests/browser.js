@@ -46,11 +46,15 @@ module.exports = async function browserTests( { setup, check, setSection, setVid
 		await browser.close();
 	}
 
-	// Safari's engine, for video playback; skipped when Playwright's WebKit is not installed
-	// (npx playwright install webkit).
+	// Safari's engine, for video playback. Each Playwright version needs its own WebKit download,
+	// so after updating the development packages it is missing until it is installed; report
+	// that, instead of quietly testing less.
 	const { webkit } = require( path.resolve( __dirname, '../node_modules/playwright' ) );
 	const safari = await webkit.launch().catch( () => null );
-	if ( safari ) {
+	if ( ! safari ) {
+		setSection( 'Browser: video (WebKit)' );
+		check( 'Playwright\'s WebKit is installed', false, 'run: npx playwright install webkit' );
+	} else {
 		try {
 			await videoTests( safari, 'WebKit', setup, check, setSection, setVideoMode );
 		} finally {
@@ -271,24 +275,28 @@ async function videoTests( browser, engine, setup, check, setSection, setVideoMo
 			return videos.length === 1 && slide.contains( videos[ 0 ] ) && ! videos[ 0 ].paused && videos[ 0 ].currentTime > 0;
 		}, second, { timeout: 15000 } ).then( () => true, () => false );
 		check( 'album: the next video plays in the same, shared video element', next, await page2.evaluate( () => document.querySelectorAll( '.glightbox-container video.immich-shared-video' ).length + ' shared elements' ) );
-		// A click on the player's sound button leaves the focus on that button, and Chrome then
-		// keeps the arrow keys from the page; they must still move through the album. The button
-		// sits at a fixed distance from the right and bottom of the player in each engine.
+		// A click on a player control leaves the focus on that control, and Chrome then keeps the
+		// arrow keys from the page; they must still move through the album. The control sits at a
+		// fixed place in the player of each engine: Chrome's sound button, and WebKit's play
+		// button (its sound button is not in the bar at this width). The click hit it when the
+		// player's state changed.
 		const current = () => page2.evaluate( () => [ ...document.querySelectorAll( '.glightbox-container .gslide' ) ].findIndex( ( s ) => s.classList.contains( 'current' ) ) );
-		const muted = () => page2.evaluate( () => document.querySelector( 'video.immich-shared-video' ).muted );
+		const control = engine === 'WebKit'
+			? { x: ( b ) => b.x + 63, fromBottom: 20, state: 'paused', name: 'play button' }
+			: { x: ( b ) => b.x + b.width - 120, fromBottom: 48, state: 'muted', name: 'sound button' };
+		const playerState = () => page2.evaluate( ( prop ) => document.querySelector( 'video.immich-shared-video' )[ prop ], control.state );
 		const box = await ( await page2.$( '.glightbox-container .gslide.current video.immich-shared-video' ) ).boundingBox();
-		const [ fromRight, fromBottom ] = engine === 'WebKit' ? [ 97, 20 ] : [ 120, 48 ];
-		await page2.mouse.move( box.x + box.width / 2, box.y + box.height - fromBottom );
+		await page2.mouse.move( box.x + box.width / 2, box.y + box.height - control.fromBottom );
 		await page2.waitForTimeout( 500 );
-		const mutedBefore = await muted();
-		await page2.mouse.click( box.x + box.width - fromRight, box.y + box.height - fromBottom );
+		const stateBefore = await playerState();
+		await page2.mouse.click( control.x( box ), box.y + box.height - control.fromBottom );
 		await page2.waitForTimeout( 500 );
-		const clicked = ( await muted() ) !== mutedBefore;
+		const clicked = ( await playerState() ) !== stateBefore;
 		const before = await current();
 		await page2.keyboard.press( 'ArrowLeft' );
 		await page2.waitForTimeout( 1000 );
 		const after = await current();
-		check( 'album: the arrow keys still move on after a click on the sound button', clicked && after === before - 1, clicked ? `slide ${ before } → ${ after }, focus on ${ await page2.evaluate( () => document.activeElement && document.activeElement.nodeName ) }` : 'the click did not hit the sound button (player layout changed?)' );
+		check( `album: the arrow keys still move on after a click on the ${ control.name }`, clicked && after === before - 1, clicked ? `slide ${ before } → ${ after }, focus on ${ await page2.evaluate( () => document.activeElement && document.activeElement.nodeName ) }` : `the click did not hit the ${ control.name } (player layout changed?)` );
 		check( 'album: no JavaScript errors moving from video to video', page2.jsErrors.length === 0, page2.jsErrors.join( '; ' ) );
 	}
 	check( 'album: no JavaScript errors', page.jsErrors.length === 0, page.jsErrors.join( '; ' ) );

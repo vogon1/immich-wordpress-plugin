@@ -68,6 +68,13 @@ gfi_test_check($r, 'block.json, package.json and readme.txt carry the plugin ver
     $block_version === $header_version && $package_version === $header_version && ($stable[1] ?? '') === $header_version,
     "header $header_version, block.json $block_version, package.json $package_version, Stable tag " . ($stable[1] ?? '?'));
 
+// The block script must load on the oldest supported WordPress (6.3): the `react-jsx-runtime`
+// script only exists from 6.6 (see babel.config.js).
+$block_asset = include $plugin_dir . '/build/index.asset.php';
+gfi_test_check($r, 'the block script needs no script newer than WordPress 6.3 (no react-jsx-runtime)',
+    is_array($block_asset) && in_array('wp-blocks', $block_asset['dependencies'] ?? [], true) && !in_array('react-jsx-runtime', $block_asset['dependencies'], true),
+    wp_json_encode($block_asset));
+
 // The block icon in block.json is shown on the WordPress.org plugin page, after wp_kses with the
 // plugin directory's list of SVG tags; all 13 shapes and their colours must survive it.
 $block_icon = json_decode(file_get_contents($plugin_dir . '/block.json'), true)['icon'] ?? '';
