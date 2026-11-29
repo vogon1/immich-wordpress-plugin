@@ -1,10 +1,10 @@
 === Gallery for Immich ===
 Contributors: sietsevisser
 Tags: gallery, photos, immich, albums, lightbox
-Requires at least: 5.8
+Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.10.0
+Stable tag: 0.11.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Language packs available: nl_NL, de_DE, fr_FR
@@ -71,7 +71,7 @@ After activation, configure your Immich server connection:
 
 1. Navigate to Settings > Gallery for Immich in your WordPress admin
 2. Enter your Immich server URL (e.g., https://immich.example.com)
-3. Paste the API key you created in Step 1
+3. Paste the API key you created in Step 1 (after saving, the field stays empty and keeps the saved key; paste a new key to change it)
 4. Choose **Video playback** mode (shared links, stream through WordPress, or ignore videos)
 5. Optionally change the **Cache** time (15 minutes by default)
 6. Save changes
@@ -92,9 +92,10 @@ The easiest way to add an Immich gallery is through the Gutenberg block editor:
 
 1. Add a new block and search for "Gallery for Immich"
 2. Select your display mode (all albums, single album, multiple albums, or single photo)
-3. Configure display options using the sidebar controls
-4. Customize thumbnail size and text sizes as needed
-5. The preview shows the shortcode that will be used
+3. Choose an album: type part of its name or a date to find it, with the newest albums listed first
+4. Configure display options using the sidebar controls
+5. Customize thumbnail size and text sizes as needed
+6. The preview shows the shortcode that will be used
 
 **Using Shortcodes:**
 
@@ -113,26 +114,28 @@ You can also use shortcodes directly in your content:
 `[gallery_for_immich asset="photo-id"]`
 
 **Customize display options:**
-`[gallery_for_immich show="gallery_name,asset_description"]`
+`[gallery_for_immich show="album_name,asset_description"]`
 
 Available show options (no defaults - must be explicitly specified):
-* `gallery_name` - Show album/gallery name
-* `gallery_description` - Show album description
+* `album_name` - Show album name (before 0.11: `gallery_name`, which still works)
+* `album_description` - Show album description (before 0.11: `gallery_description`, which still works)
 * `asset_date` - Show photo date
 * `asset_description` - Show photo description
 
 Note: If the `show` parameter is not specified, only thumbnails are displayed without any text.
 
 **Different texts on the album page:**
-`[gallery_for_immich show="gallery_name" detail_show="gallery_name,gallery_description,asset_date"]`
+`[gallery_for_immich show="album_name" detail_show="album_name,album_description,asset_date"]`
 
 When a visitor clicks an album in an overview, the album opens with the same `show` options. `detail_show` sets different options for that album page, using the same values as `show`. `detail_show=""` shows no text there; without `detail_show`, `show` applies to both.
 
 **Customize sizes:**
 `[gallery_for_immich size="300" title_size="18" description_size="15" date_size="12"]`
+`[gallery_for_immich asset="photo-id" width="600"]`
 
 Size options:
-* `size` - Thumbnail size for albums (100-500, default: 200); max-width for single photos (100-1200, default: 200)
+* `size` - Thumbnail size for albums (100-500, default: 200)
+* `width` - Maximum width of a single photo (100-1200, default: 200); before 0.11 this was `size`, which still works for single photos
 * `title_size` - Title font size (10-30, default: 16)
 * `description_size` - Description font size (10-30, default: 14)
 * `date_size` - Date font size (10-30, default: 13)
@@ -212,7 +215,7 @@ Log in as an administrator and look at the page again: below the message you the
 
 = Can I customize the appearance? =
 
-Yes, the plugin generates standard HTML with CSS classes. You can override styles in your theme's CSS.
+Yes. Galleries have no inline styles: every part has a CSS class (such as `immich-album`, `immich-photo`, `immich-album-title`, `immich-date`), and the plugin's rules are simple enough to override from your theme or Additional CSS without `!important`. Sizes from the shortcode reach the stylesheet as custom properties, which you can also set yourself, e.g. `.immich-gallery { --immich-size: 240px; }`. The full list is in the README on GitHub.
 
 = Is the plugin translated? =
 
@@ -229,10 +232,28 @@ Additional translations can be contributed via .po files in the languages direct
 2. An album with photo descriptions and dates, limited to six photos.
 3. A photo opened in the lightbox. Browse with the arrows, swipe or the keyboard; videos and Live Photos play here too.
 4. A single photo aligned left, with the text flowing around it.
-5. The Gallery for Immich block in the block editor, with the album, sort order, number of photos and link behavior in the sidebar.
+5. The Gallery for Immich block in the block editor. Find an album by typing part of its name or date, then set the order, number of photos and link behavior in the sidebar.
 6. The settings page: Immich server, video playback, cache, and the connection & permissions test.
 
 == Changelog ==
+
+= 0.11.0 =
+*Release Date - 29 November 2026*
+
+* Tested against WordPress 7.1.5 and Immich v3.4.2
+* Requires WordPress 6.3 or later (was 5.8)
+* Changed: galleries no longer carry inline styles. Every part has a CSS class and sizes arrive as CSS custom properties, so a theme can restyle a gallery without `!important`. If you styled galleries with your own CSS, check that it still applies
+* Changed: the `show` values are now called `album_name` and `album_description`, and a single photo's width is set with `width=`; the old `gallery_name`, `gallery_description` and `size=` keep working
+* Improved: in the block editor, search for an album by name or date, newest albums first; a search field and sort order for the list of multiple albums; clearer labels and a block icon of its own
+* Improved: the lightbox scripts and styles only load on pages with a gallery, and no longer need jQuery
+* Improved: every image has alt text, width and height, so the page no longer jumps while photos load
+* Improved: on an iPhone, the next video in the lightbox starts by itself when you swipe to it
+* Fix: a portrait video ran off the screen in the lightbox
+* Fix: after a click on a video control, the arrow keys no longer moved through the album
+* Fix: album links in an overview did not work with plain permalinks
+* Fix: the block was registered twice in the editor
+* Security: the temporary Immich shared links for videos no longer give access to the video's location and original file path
+* Security: the settings page no longer puts the API key in the page source
 
 = 0.10.0 =
 *Release Date - 17 October 2026*
@@ -398,6 +419,9 @@ Additional translations can be contributed via .po files in the languages direct
 * Dutch translation included
 
 == Upgrade Notice ==
+
+= 0.11.0 =
+Galleries now use CSS classes instead of inline styles: styled them with your own CSS? Check them after updating. Needs WordPress 6.3. Video shared links no longer expose location data. Old shortcode names keep working.
 
 = 0.10.0 =
 Protects photos on password-protected pages, adds caching and prepares for Immich 4. All image URLs are now signed: using a page cache? Clear it after updating, otherwise cached pages show no photos.

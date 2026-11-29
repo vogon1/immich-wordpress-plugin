@@ -7,16 +7,18 @@
 if (!defined('ABSPATH')) exit;
 
 /**
- * Call a private method of the plugin class.
+ * Call a (private) method of the plugin, on whichever of its parts has it.
  */
 function gfi_test_call($method, ...$args) {
-    static $plugin = null;
-    if (!$plugin) {
-        $plugin = new Gallery_For_Immich();
+    $plugin = gallery_for_immich();
+    foreach ([$plugin->api, $plugin->proxy, $plugin->admin, $plugin->gallery] as $part) {
+        if (method_exists($part, $method)) {
+            $ref = new ReflectionMethod($part, $method);
+            $ref->setAccessible(true);
+            return $ref->invoke($part, ...$args);
+        }
     }
-    $ref = new ReflectionMethod($plugin, $method);
-    $ref->setAccessible(true);
-    return $ref->invoke($plugin, ...$args);
+    throw new BadMethodCallException("No plugin method $method()");
 }
 
 /**

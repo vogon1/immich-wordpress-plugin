@@ -2,29 +2,29 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gallery for Immich 0.10.0\n"
+"Project-Id-Version: Gallery for Immich 0.11.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gallery-for-immich\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-17T09:53:30+00:00\n"
+"POT-Creation-Date: 2026-11-29T12:08:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gallery-for-immich\n"
 
 #. Plugin Name of the plugin
 #: gallery-for-immich.php
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:347
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:348
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:558
-#: gallery-for-immich.php:347
-#: gallery-for-immich.php:348
-#: gallery-for-immich.php:558
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:21
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:22
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:219
+#: includes/class-admin.php:21
+#: includes/class-admin.php:22
+#: includes/class-admin.php:224
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:422
+#: src/index.js:519
 msgid "Gallery for Immich"
 msgstr ""
 
@@ -49,734 +49,776 @@ msgid "https://github.com/vogon1"
 msgstr ""
 
 #: dist/release-check/gallery-for-immich/gallery-for-immich.php:20
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:69
+#: dist/release-check/gallery-for-immich/includes/class-plugin.php:97
 #: gallery-for-immich.php:20
-#: gallery-for-immich.php:69
+#: includes/class-plugin.php:97
 msgid "Show Immich albums and photos in a WordPress site using shortcodes. Requires Immich server with API access."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:360
-#: gallery-for-immich.php:360
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:34
+#: includes/class-admin.php:34
 msgid "Settings"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:362
-#: gallery-for-immich.php:362
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:36
+#: includes/class-admin.php:36
 msgid "Immich server URL"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:363
-#: gallery-for-immich.php:363
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:37
+#: includes/class-admin.php:37
 msgid "API Key"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:364
-#: gallery-for-immich.php:364
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:38
+#: includes/class-admin.php:38
 msgid "Video playback"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:365
-#: gallery-for-immich.php:365
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:39
+#: includes/class-admin.php:39
 msgid "Cache"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:380
-#: gallery-for-immich.php:380
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:54
+#: includes/class-admin.php:54
 msgid "Server URL must start with http:// or https://."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:395
-#: gallery-for-immich.php:395
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:69
+#: includes/class-admin.php:69
 msgid "API Key contains invalid characters."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:430
-#: gallery-for-immich.php:430
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:104
+#: includes/class-admin.php:107
 msgid "Unencrypted connection"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:432
-#: gallery-for-immich.php:432
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:106
+#: includes/class-admin.php:109
 msgid "You are using an unencrypted HTTP connection."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:433
-#: gallery-for-immich.php:433
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:107
+#: includes/class-admin.php:110
 msgid "Your API key and photo data will be transmitted without encryption. This is not recommended unless you are on a private local network."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:435
-#: gallery-for-immich.php:435
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:109
+#: includes/class-admin.php:112
 msgid "Cancel"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:436
-#: gallery-for-immich.php:436
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:110
+#: includes/class-admin.php:113
 msgid "Continue with HTTP"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:506
-#: gallery-for-immich.php:506
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:130
+#: includes/class-admin.php:135
 msgid "Shared links (default)"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:507
-#: gallery-for-immich.php:507
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:131
+#: includes/class-admin.php:136
 msgid "Stream through WordPress"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:508
-#: gallery-for-immich.php:508
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:132
+#: includes/class-admin.php:137
 msgid "Ignore videos"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:511
-#: gallery-for-immich.php:511
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:135
+#: includes/class-admin.php:140
 msgid "How it works:"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:512
-#: gallery-for-immich.php:512
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:136
+#: includes/class-admin.php:141
 msgid "Stream through WordPress: Videos are streamed through this WordPress site, so they also play for albums that are only shared with the API key's user. Uses the bandwidth of your WordPress server, and needs allow_url_fopen in PHP; if videos do not play, choose Shared links."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:513
-#: gallery-for-immich.php:513
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:137
+#: includes/class-admin.php:142
 msgid "Shared links: Creates temporary shared links on Immich (bypasses WordPress server). The temporary links expire after a short period and will be removed from Immich."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:514
-#: gallery-for-immich.php:514
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:138
+#: includes/class-admin.php:143
 msgid "Ignore videos: Videos will not be displayed in galleries."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:515
-#: gallery-for-immich.php:515
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:139
+#: includes/class-admin.php:144
 msgid "On password-protected and private pages, videos are always streamed through WordPress, because a shared link cannot be protected."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:525
-#: gallery-for-immich.php:525
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:149
+#: includes/class-admin.php:154
 msgid "Off"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:526
-#: gallery-for-immich.php:526
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:150
+#: includes/class-admin.php:155
 msgid "5 minutes"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:527
-#: gallery-for-immich.php:527
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:151
+#: includes/class-admin.php:156
 msgid "15 minutes (default)"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:528
-#: gallery-for-immich.php:528
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:152
+#: includes/class-admin.php:157
 msgid "1 hour"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:529
-#: gallery-for-immich.php:529
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:153
+#: includes/class-admin.php:158
 msgid "6 hours"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:530
-#: gallery-for-immich.php:530
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:154
+#: includes/class-admin.php:159
 msgid "1 day"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:543
-#: gallery-for-immich.php:543
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:167
+#: includes/class-admin.php:172
 msgid "How long album lists, album contents and photo details from Immich are kept before they are fetched again. A change in Immich shows up on the site after this time, or right away when you clear the cache below."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:551
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:1382
-#: gallery-for-immich.php:551
-#: gallery-for-immich.php:1382
-msgid "You do not have sufficient permissions to access this page."
-msgstr ""
-
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:560
-#: gallery-for-immich.php:560
-msgid "Cache cleared. Galleries now show the current state of Immich."
-msgstr ""
-
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:571
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:573
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:592
-#: gallery-for-immich.php:571
-#: gallery-for-immich.php:573
-#: gallery-for-immich.php:592
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:186
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:232
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:234
+#: includes/class-admin.php:191
+#: includes/class-admin.php:237
+#: includes/class-admin.php:239
 msgid "Test connection & permissions"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:572
-#: gallery-for-immich.php:572
-msgid "After saving your settings, click the button below to verify that your API key works and has all required permissions."
-msgstr ""
-
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:577
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:582
-#: gallery-for-immich.php:577
-#: gallery-for-immich.php:582
-msgid "Clear cache"
-msgstr ""
-
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:578
-#: gallery-for-immich.php:578
-msgid "Added photos to an album, or renamed one? Clear the cache to show the change right away instead of after the cache time."
-msgstr ""
-
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:593
-#: gallery-for-immich.php:593
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:187
+#: includes/class-admin.php:192
 msgid "Testing…"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:594
-#: gallery-for-immich.php:594
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:188
+#: includes/class-admin.php:193
 msgid "Connection"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:595
-#: gallery-for-immich.php:595
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:189
+#: includes/class-admin.php:194
 msgid "Permission"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:596
-#: gallery-for-immich.php:596
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:190
+#: includes/class-admin.php:195
 msgid "Status"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:597
-#: gallery-for-immich.php:597
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:191
+#: includes/class-admin.php:196
 msgid "OK"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:598
-#: gallery-for-immich.php:598
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:192
+#: includes/class-admin.php:197
 msgid "Missing"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:599
-#: gallery-for-immich.php:599
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:193
+#: includes/class-admin.php:198
 msgid "Failed"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:600
-#: gallery-for-immich.php:600
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:194
+#: includes/class-admin.php:199
 msgid "Could not test (no assets on server)"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:601
-#: gallery-for-immich.php:601
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:195
+#: includes/class-admin.php:200
 msgid "Permission is set, but the test photo is not owned by this user"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:602
-#: gallery-for-immich.php:602
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:196
+#: includes/class-admin.php:201
 msgid "All required permissions are set."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:603
-#: gallery-for-immich.php:603
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:197
+#: includes/class-admin.php:202
 msgid "One or more required permissions are missing."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:604
-#: gallery-for-immich.php:604
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:198
+#: includes/class-admin.php:203
 msgid "One or more checks failed. The table shows what Immich answered."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:605
-#: gallery-for-immich.php:605
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:199
+#: includes/class-admin.php:204
 msgid "Immich server version:"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:606
-#: gallery-for-immich.php:606
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:200
+#: includes/class-admin.php:205
 msgid "unknown"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:607
-#: gallery-for-immich.php:607
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:201
+#: includes/class-admin.php:206
 msgid "All required permissions are set, but one check could not be completed."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:608
-#: gallery-for-immich.php:608
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:202
+#: includes/class-admin.php:207
 msgid "Immich only allows shared links for photos owned by the API key's user. If your albums are shared with this user instead of owned by them, videos will not play in video mode \"Shared links\" — choose \"Stream through WordPress\" or \"Ignore videos\" instead. Photos are unaffected."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:1181
-#: gallery-for-immich.php:1181
-msgid "Untitled Album"
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:213
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:441
+#: includes/class-admin.php:218
+#: includes/class-admin.php:446
+msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:1193
-#: gallery-for-immich.php:1193
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:221
+#: includes/class-admin.php:226
+msgid "Cache cleared. Galleries now show the current state of Immich."
+msgstr ""
+
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:233
+#: includes/class-admin.php:238
+msgid "After saving your settings, click the button below to verify that your API key works and has all required permissions."
+msgstr ""
+
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:238
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:243
+#: includes/class-admin.php:243
+#: includes/class-admin.php:248
+msgid "Clear cache"
+msgstr ""
+
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:239
+#: includes/class-admin.php:244
+msgid "Added photos to an album, or renamed one? Clear the cache to show the change right away instead of after the cache time."
+msgstr ""
+
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:254
+#: includes/class-admin.php:259
 msgid "Unauthorized"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:1199
-#: gallery-for-immich.php:1199
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:260
+#: includes/class-admin.php:265
 msgid "Please save your Server URL and API Key first."
 msgstr ""
 
 #. translators: %s: error description
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:1234
-#: gallery-for-immich.php:1234
+#: dist/release-check/gallery-for-immich/includes/class-admin.php:295
+#: includes/class-admin.php:300
 #, php-format
 msgid "Connection failed: %s"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:1665
-#: gallery-for-immich.php:1665
+#: dist/release-check/gallery-for-immich/includes/class-api.php:80
+#: includes/class-api.php:80
 msgid "Plugin not configured. Please set Server URL and API Key in settings."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:1692
-#: gallery-for-immich.php:1692
+#: dist/release-check/gallery-for-immich/includes/class-api.php:107
+#: includes/class-api.php:107
 msgid "The response is not valid JSON. Is there a proxy or login page in front of Immich?"
 msgstr ""
 
+#: dist/release-check/gallery-for-immich/includes/class-gallery.php:227
+#: includes/class-gallery.php:227
+msgid "Untitled Album"
+msgstr ""
+
 #. translators: %s: error from Immich, e.g. "HTTP 403: Missing required permission: asset.read"
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:1810
-#: gallery-for-immich.php:1810
+#: dist/release-check/gallery-for-immich/includes/class-gallery.php:266
+#: includes/class-gallery.php:266
 #, php-format
 msgid "Only visible to administrators — Immich error: %s"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:2384
-#: gallery-for-immich.php:2384
-msgid "Asset not found."
-msgstr ""
-
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:2435
-#: gallery-for-immich.php:2435
-msgid "Video is not displayed."
-msgstr ""
-
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:2517
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:2681
-#: gallery-for-immich.php:2517
-#: gallery-for-immich.php:2681
+#: dist/release-check/gallery-for-immich/includes/class-gallery.php:505
+#: includes/class-gallery.php:505
 msgid "Gallery preview not available in editor. This will display on the published page."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:2524
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:2537
-#: gallery-for-immich.php:2524
-#: gallery-for-immich.php:2537
+#: dist/release-check/gallery-for-immich/includes/class-gallery.php:512
+#: dist/release-check/gallery-for-immich/includes/class-gallery.php:634
+#: includes/class-gallery.php:512
+#: includes/class-gallery.php:634
+msgid "Asset not found."
+msgstr ""
+
+#: dist/release-check/gallery-for-immich/includes/class-gallery.php:642
+#: includes/class-gallery.php:642
+msgid "Video is not displayed."
+msgstr ""
+
+#: dist/release-check/gallery-for-immich/includes/class-gallery.php:682
+#: dist/release-check/gallery-for-immich/includes/class-gallery.php:700
+#: includes/class-gallery.php:682
+#: includes/class-gallery.php:700
 msgid "No photos found in this album."
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:2671
-#: gallery-for-immich.php:2671
+#: dist/release-check/gallery-for-immich/includes/class-gallery.php:771
+#: includes/class-gallery.php:771
 msgid "Return to gallery"
 msgstr ""
 
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:2689
-#: dist/release-check/gallery-for-immich/gallery-for-immich.php:2693
-#: gallery-for-immich.php:2689
-#: gallery-for-immich.php:2693
+#: dist/release-check/gallery-for-immich/includes/class-gallery.php:784
+#: dist/release-check/gallery-for-immich/includes/class-gallery.php:788
+#: includes/class-gallery.php:784
+#: includes/class-gallery.php:788
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:355
 msgid "No albums found."
 msgstr ""
 
+#: includes/class-admin.php:126
+msgid "From Immich: Account Settings > API Keys"
+msgstr ""
+
+#: includes/class-admin.php:126
+msgid "Saved; leave empty to keep it"
+msgstr ""
+
 #: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:108
-msgid "Select an album..."
+#: src/index.js:168
+msgid "Order of this list"
+msgstr ""
+
+#: build/index.js:1
+#: src/index.js:169
+msgid "Only for finding an album here; it does not change the page."
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:118
-msgid "Gallery name"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:119
-msgid "Gallery description"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:120
-msgid "Asset date"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:121
-msgid "Asset description"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:128
-msgid "Default"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:129
+#: src/index.js:172
+#: src/index.js:193
 msgid "Newest first"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:130
-msgid "Oldest first"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:134
+#: src/index.js:173
+#: src/index.js:198
 msgid "A-Z"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:135
+#: src/index.js:182
+msgid "Album name"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:183
+msgid "Album description"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:184
+msgid "Asset date"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:185
+msgid "Asset description"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:192
+msgid "Default"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:194
+msgid "Oldest first"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:199
 msgid "Z-A"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:139
+#: src/index.js:203
 msgid "A-Z by description"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:140
+#: src/index.js:204
 msgid "Z-A by description"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:200
+#: src/index.js:264
 msgid "Gallery Settings"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:202
+#: src/index.js:266
 msgid "Display Mode"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:205
+#: src/index.js:269
 msgid "All albums overview"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:206
+#: src/index.js:270
 msgid "Single album"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:207
+#: src/index.js:271
 msgid "Multiple albums"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:208
+#: src/index.js:272
 msgid "Single photo"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:216
+#: src/index.js:280
 msgid "Photo ID"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:220
+#: src/index.js:284
 msgid "Enter the photo ID from your Immich URL"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:223
+#: src/index.js:287
 msgid "Alignment"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:227
+#: src/index.js:291
 msgid "Default (none)"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:228
+#: src/index.js:292
 msgid "Left (text wraps right)"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:229
+#: src/index.js:293
 msgid "Right (text wraps left)"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:230
+#: src/index.js:294
 msgid "Center"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:232
+#: src/index.js:296
 msgid "Choose alignment for text wrapping around the photo"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:237
+#: src/index.js:303
 msgid "Select Album"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:249
-msgid "Select Albums"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:252
-msgid "Albums are shown in the order you select them."
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:267
-msgid "Sort Order"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:276
-msgid "Maximum number of photos"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:276
-msgid "Maximum number of albums"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:285
-msgid "0 shows all"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:291
-msgid "Which ones"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:294
-msgid "First in sort order"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:295
-msgid "Random selection"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:304
-msgid "Link behavior"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
 #: src/index.js:308
-msgid "Lightbox (default)"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:309
-msgid "No link"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:310
-msgid "Custom URL"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:313
-msgid "Choose what happens when a photo is clicked, e.g. link a single latest photo to your full gallery page"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:314
-msgid "Choose how the photo behaves when clicked"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:318
-msgid "Link URL"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:323
-msgid "The URL to open when the photo is clicked"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:328
-msgid "Open in new tab"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:337
-msgid "Max width"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:337
-msgid "Thumbnail Size"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:346
-msgid "Text Sizes"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:348
-msgid "Title Size"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:357
-msgid "Description Size"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:366
-msgid "Date Size"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:373
-msgid "Display Options"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:386
-msgid "Same on album page"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:387
-msgid "The page that opens when a visitor clicks an album"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:393
-msgid "On the album page"
-msgstr ""
-
-#: build/index.js:1
-#: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:418
+#: src/index.js:515
 msgid "Loading albums..."
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:309
+msgid "Type to search by name or date."
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:321
+msgid "Select Albums"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:324
+msgid "Albums are shown in the order you select them."
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:337
+msgid "Search albums"
+msgstr ""
+
+#: build/index.js:1
+#: src/index.js:364
+msgid "Order of the photos"
+msgstr ""
+
+#: build/index.js:1
+#: src/index.js:364
+msgid "Order of the albums"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:373
+msgid "Maximum number of photos"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:373
+msgid "Maximum number of albums"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:382
+msgid "0 shows all"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:388
+msgid "Which ones"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:391
+msgid "First in sort order"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:392
+msgid "Random selection"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:401
+msgid "Link behavior"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:405
+msgid "Lightbox (default)"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:406
+msgid "No link"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:407
+msgid "Custom URL"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:410
+msgid "Choose what happens when a photo is clicked, e.g. link a single latest photo to your full gallery page"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:411
+msgid "Choose how the photo behaves when clicked"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:415
+msgid "Link URL"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:420
+msgid "The URL to open when the photo is clicked"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:425
+msgid "Open in new tab"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
 #: src/index.js:434
-msgid "⚠️ No album selected"
+msgid "Max width"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:436
-msgid "Please select an album from the sidebar to display."
+#: src/index.js:434
+msgid "Thumbnail Size"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:450
-msgid "⚠️ No albums selected"
+#: src/index.js:443
+msgid "Text Sizes"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:452
-msgid "Please select at least one album from the sidebar to display."
+#: src/index.js:445
+msgid "Title Size"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:466
-msgid "⚠️ No photo ID entered"
+#: src/index.js:454
+msgid "Description Size"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:468
-msgid "Please enter a photo ID from your Immich server."
+#: src/index.js:463
+msgid "Date Size"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:478
-msgid "Will display all albums from Immich"
+#: src/index.js:470
+msgid "Display Options"
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
 #: src/index.js:483
+msgid "Same on album page"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:484
+msgid "The page that opens when a visitor clicks an album"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:490
+msgid "On the album page"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:531
+msgid "⚠️ No album selected"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:533
+msgid "Please select an album from the sidebar to display."
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:547
+msgid "⚠️ No albums selected"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:549
+msgid "Please select at least one album from the sidebar to display."
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:563
+msgid "⚠️ No photo ID entered"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:565
+msgid "Please enter a photo ID from your Immich server."
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:575
+msgid "Will display all albums from Immich"
+msgstr ""
+
+#: build/index.js:1
+#: dist/release-check/gallery-for-immich/build/index.js:1
+#: src/index.js:580
 msgid "Single photo: "
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:488
+#: src/index.js:585
 msgid "Selected: "
 msgstr ""
 
 #: build/index.js:1
 #: dist/release-check/gallery-for-immich/build/index.js:1
-#: src/index.js:494
+#: src/index.js:591
 msgid "Selected albums: "
+msgstr ""
+
+#: dist/release-check/gallery-for-immich/build/index.js:1
+msgid "List albums"
+msgstr ""
+
+#: dist/release-check/gallery-for-immich/build/index.js:1
+msgid "Sort Order"
 msgstr ""
 
 #: block.json

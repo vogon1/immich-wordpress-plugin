@@ -6,14 +6,19 @@
  * in the plugin settings (see TESTING.md). The Immich server needs two albums with three or
  * more photos. Test pages are created before and removed after the run.
  *
- * Set BASE_URL to test another address than http://localhost:8888.
+ * Set BASE_URL to test another address than http://localhost:8888, and WP_ENV_DIR to the folder
+ * of another wp-env set-up (e.g. one with an older WordPress) that maps this plugin. Set
+ * NO_BROWSER=1 to skip the browser tests.
  */
 
 const { execSync } = require( 'child_process' );
 const path = require( 'path' );
+const browserTests = require( './browser' );
 
 const BASE_URL = ( process.env.BASE_URL || 'http://localhost:8888' ).replace( /\/$/, '' );
 const PLUGIN_DIR = path.resolve( __dirname, '..' );
+const WP_ENV_DIR = process.env.WP_ENV_DIR ? path.resolve( process.env.WP_ENV_DIR ) : PLUGIN_DIR;
+const WP_ENV = JSON.stringify( path.join( PLUGIN_DIR, 'node_modules', '.bin', 'wp-env' ) );
 const UUID = 'a4138866-79fa-4e8a-af6a-1708463301b4';
 
 const results = [];
@@ -26,8 +31,8 @@ function check( name, ok, detail = '' ) {
 /** Run a PHP file from tests/ inside wp-env and return the JSON it printed. */
 function wpEval( file ) {
 	const out = execSync(
-		`npx wp-env run cli wp eval-file wp-content/plugins/gallery-for-immich/tests/${ file }`,
-		{ cwd: PLUGIN_DIR, encoding: 'utf8', stdio: [ 'ignore', 'pipe', 'pipe' ] }
+		`${ WP_ENV } run cli wp eval-file wp-content/plugins/gallery-for-immich/tests/${ file }`,
+		{ cwd: WP_ENV_DIR, encoding: 'utf8', stdio: [ 'ignore', 'pipe', 'pipe' ] }
 	);
 	const match = out.match( /@@GFI-JSON@@([\s\S]*?)@@GFI-JSON@@/ );
 	if ( ! match ) {
@@ -38,8 +43,8 @@ function wpEval( file ) {
 
 /** Run a WP-CLI command inside wp-env. */
 function wpCli( args ) {
-	execSync( `npx wp-env run cli wp ${ args }`, {
-		cwd: PLUGIN_DIR,
+	execSync( `${ WP_ENV } run cli wp ${ args }`, {
+		cwd: WP_ENV_DIR,
 		stdio: [ 'ignore', 'ignore', 'pipe' ],
 	} );
 }
@@ -183,6 +188,11 @@ async function httpTests( setup ) {
 	check( 'photos render with plain permalinks', plainImages.length > 0 );
 	const plainImageUrl = decodeEntities( ( plainPage.text.match( /src="([^"]*gallery_for_immich_proxy=thumbnail[^"]*)"/ ) || [] )[ 1 ] || '' );
 	check( 'their image URLs work with plain permalinks', plainImageUrl && ( await get( plainImageUrl ) ).status === 200, plainImageUrl );
+	const plainOverview = await get( `${ BASE_URL }/?page_id=${ pages.overview.id }` );
+	const albumLink = decodeEntities( ( plainOverview.text.match( /href="([^"]*gallery_for_immich=[^"]*)"/ ) || [] )[ 1 ] || '' );
+	check( 'album links keep ?page_id= with plain permalinks', new RegExp( `[?&]page_id=${ pages.overview.id }&gallery_for_immich=` ).test( albumLink ), albumLink );
+	const openedPlain = albumLink ? await get( albumLink ) : { text: '' };
+	check( 'and open the album', openedPlain.text.includes( 'class="immich-grid immich-album-grid"' ) );
 	wpCli( `eval 'update_option("permalink_structure", ${ JSON.stringify( setup.permalinks || '/%postname%/' ) }); flush_rewrite_rules();'` );
 
 	section = 'Album from the URL';
@@ -194,6 +204,24 @@ async function httpTests( setup ) {
 	check( 'albums= overview ignores an album outside its list', overviewOther.text.includes( `gallery_for_immich=${ setup.album_a }` ) && ! overviewOther.text.includes( 'class="immich-grid immich-album-grid"' ) );
 	const overviewOwn = await get( `${ pages.overview.url }${ sep }gallery_for_immich=${ setup.album_a }` );
 	check( 'albums= overview opens an album from its list', overviewOwn.text.includes( 'class="immich-grid immich-album-grid"' ) );
+
+	section = 'Scripts and styles';
+	const hasAssets = ( html ) => ( {
+		script: /assets\/js\/gallery\.js/.test( html ),
+		lightbox: /glightbox\.min\.js/.test( html ),
+		styleInHead: /id=['"]gallery-for-immich-css['"]/.test( html.split( '</head>' )[ 0 ] ),
+		jquery: /jquery(\.min)?\.js/.test( html ),
+	} );
+	const albumAssets = hasAssets( plain.text );
+	check( 'a page with a gallery loads the gallery script and GLightbox', albumAssets.script && albumAssets.lightbox, JSON.stringify( albumAssets ) );
+	check( 'its styles are in the <head>', albumAssets.styleInHead );
+	check( 'jQuery is not loaded', ! albumAssets.jquery );
+	const noGallery = hasAssets( ( await get( pages.plain.url ) ).text );
+	check( 'a page without a gallery loads no gallery scripts or styles', ! noGallery.script && ! noGallery.lightbox && ! noGallery.styleInHead, JSON.stringify( noGallery ) );
+	const patternPage = await get( pages.pattern.url );
+	const patternAssets = hasAssets( patternPage.text );
+	check( 'a gallery in a synced pattern renders', proxyAssetIds( patternPage.text ).length > 0 );
+	check( 'and loads the gallery script and GLightbox', patternAssets.script && patternAssets.lightbox, JSON.stringify( patternAssets ) );
 
 	section = 'REST';
 	check( '/albums without login → 401', ( await get( '/wp-json/gallery-for-immich/v1/albums' ) ).status === 401 );
@@ -207,11 +235,28 @@ async function httpTests( setup ) {
 		return;
 	}
 	setVideoMode( 'shared' );
-	const sharedPage = await get( pages.video_public.url );
-	const sharedSrc = videoSource( sharedPage.text );
+	let sharedSrc = videoSource( ( await get( pages.video_public.url ) ).text );
+	// A link from an earlier run may still be cached; make the page create a new one.
+	const sharedAsset = ( sharedSrc.match( /\/api\/assets\/([0-9a-f-]{36})\// ) || [] )[ 1 ];
+	if ( sharedAsset ) {
+		wpCli( `transient delete gallery_for_immich_link_${ sharedAsset }` );
+		sharedSrc = videoSource( ( await get( pages.video_public.url ) ).text );
+	}
 	check( 'mode "Shared links": a public page plays the video from an Immich shared link', sharedSrc.includes( '/video/playback?key=' ) && ! sharedSrc.includes( 'gallery_for_immich_proxy' ), sharedSrc || 'no video source' );
 	const sharedVideo = sharedSrc ? await get( sharedSrc, { Range: 'bytes=0-99' } ) : { status: 0 };
 	check( 'the shared link streams the video → 206', sharedVideo.status === 206, sharedVideo.status );
+	if ( sharedSrc && sharedAsset ) {
+		// Anyone with the page has the link key; it must not read the GPS position, place or
+		// original file path.
+		const linkUrl = new URL( sharedSrc );
+		const key = linkUrl.searchParams.get( 'key' );
+		const link = await get( `${ linkUrl.origin }/api/shared-links/me?key=${ key }` );
+		const linkInfo = link.status === 200 ? JSON.parse( link.text ) : {};
+		check( 'the shared link hides metadata and download', linkInfo.showMetadata === false && linkInfo.allowDownload === false, `${ link.status } showMetadata=${ linkInfo.showMetadata } allowDownload=${ linkInfo.allowDownload }` );
+		const asset = await get( `${ linkUrl.origin }/api/assets/${ sharedAsset }?key=${ key }` );
+		const exif = asset.status === 200 ? JSON.parse( asset.text ).exifInfo || {} : {};
+		check( 'with the link key Immich gives no location or file path', asset.status === 200 && exif.latitude == null && exif.city == null && ! /originalPath/.test( asset.text ), `${ asset.status } latitude=${ exif.latitude } city=${ exif.city }` );
+	}
 
 	const protectedPage = await get( pages.video_password.url, { Cookie: cookie } );
 	const protectedSrc = videoSource( protectedPage.text );
@@ -255,6 +300,17 @@ async function main() {
 			check( r.name, r.ok, r.detail );
 		}
 		await httpTests( setup );
+		if ( ! process.env.NO_BROWSER ) {
+			await browserTests( {
+				setup,
+				check,
+				setSection: ( name ) => {
+					section = name;
+				},
+				setVideoMode,
+				baseUrl: BASE_URL,
+			} );
+		}
 	} catch ( e ) {
 		check( 'test run completed', false, e.stack );
 	} finally {

@@ -57,6 +57,12 @@ $video = gfi_test_call('api_call', 'POST', 'search/metadata', gfi_test_call('use
     : ['type' => 'VIDEO', 'size' => 1]);
 $video_id = $video['assets']['items'][0]['id'] ?? '';
 
+// Any Live Photo (a photo with a motion part), for the Live Photo browser test.
+$live = gfi_test_call('api_call', 'POST', 'search/metadata', gfi_test_call('use_structured_search')
+    ? ['filter' => ['isMotion' => ['eq' => true], 'trashedAt' => ['eq' => null]], 'size' => 1]
+    : ['isMotion' => true, 'size' => 1]);
+$live_id = $live['assets']['items'][0]['id'] ?? '';
+
 $password = 'gfi-test-' . wp_generate_password(8, false);
 $make_page = function ($title, $content, $extra = []) {
     $id = wp_insert_post(array_merge([
@@ -78,10 +84,34 @@ $pages = [
     'draft'     => $make_page('GFI test: draft', $album_shortcode, ['post_status' => 'draft']),
 ];
 $pages['draft']['url'] = add_query_arg('preview', 'true', get_permalink($pages['draft']['id']));
+if ($live_id) {
+    $pages['live_photo'] = $make_page('GFI test: Live Photo', '[gallery_for_immich asset="' . $live_id . '"]');
+    $pages['live_password'] = $make_page('GFI test: Live Photo with password', '[gallery_for_immich asset="' . $live_id . '"]', ['post_password' => $password]);
+}
+$pages['photo'] = $make_page('GFI test: photo', '[gallery_for_immich asset="' . $album_a['albumThumbnailAssetId'] . '" size="400"]');
+$pages['plain'] = $make_page('GFI test: no gallery', '<p>No gallery here.</p>');
+// A gallery the page content does not show directly: it is in a synced pattern, so the assets
+// are only loaded when the shortcode renders.
+$pattern = wp_insert_post(['post_type' => 'wp_block', 'post_status' => 'publish', 'post_title' => 'GFI test pattern', 'post_content' => $album_shortcode]);
+update_post_meta($pattern, '_gallery_for_immich_test', 1);
+$pages['pattern'] = $make_page('GFI test: pattern', '<!-- wp:block {"ref":' . $pattern . '} /-->');
 if ($video_id) {
     $video_shortcode = '[gallery_for_immich asset="' . $video_id . '"]';
     $pages['video_public']   = $make_page('GFI test: video', $video_shortcode);
     $pages['video_password'] = $make_page('GFI test: video with password', $video_shortcode, ['post_password' => $password]);
+    // A small album with a video among other items, to test playback while moving through the
+    // lightbox.
+    $videos = gfi_test_call('api_call', 'POST', 'search/metadata', gfi_test_call('use_structured_search')
+        ? ['filter' => ['type' => ['eq' => 'VIDEO'], 'trashedAt' => ['eq' => null]], 'size' => 50]
+        : ['type' => 'VIDEO', 'size' => 50]);
+    foreach ($videos['assets']['items'] ?? [] as $candidate) {
+        foreach ((array) gfi_test_call('api_call', 'GET', 'albums?assetId=' . $candidate['id']) as $video_album) {
+            if (!empty($video_album['id']) && ($video_album['assetCount'] ?? 0) >= 2 && ($video_album['assetCount'] ?? 0) <= 200) {
+                $pages['video_album'] = $make_page('GFI test: album with video', '[gallery_for_immich album="' . $video_album['id'] . '"]');
+                break 2;
+            }
+        }
+    }
 }
 
 $asset = $album_a['albumThumbnailAssetId'];

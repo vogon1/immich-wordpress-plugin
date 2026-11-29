@@ -24,14 +24,27 @@ gfi_test_check($r, 'pick defaults to first', $parse(['album' => $album_a])['pick
 gfi_test_check($r, 'invalid pick becomes first', $parse(['album' => $album_a, 'pick' => 'all'])['pick'] === 'first');
 gfi_test_check($r, 'pick="random" is kept', $parse(['album' => $album_a, 'pick' => 'random'])['pick'] === 'random');
 
-$show = $parse(['show' => 'gallery_name, asset_date,bogus'])['show'];
-gfi_test_check($r, 'show keeps only known values', array_values($show) === ['gallery_name', 'asset_date'], wp_json_encode($show));
+$show = $parse(['show' => 'album_name, asset_date,bogus'])['show'];
+gfi_test_check($r, 'show keeps only known values', array_values($show) === ['album_name', 'asset_date'], wp_json_encode($show));
+$show = $parse(['show' => 'gallery_name,gallery_description,album_name'])['show'];
+gfi_test_check($r, 'show: gallery_name and gallery_description still work, as album_name and album_description', $show === ['album_name', 'album_description'], wp_json_encode($show));
 
-$opened = $parse(['albums' => $album_a, 'show' => 'gallery_name', 'detail_show' => 'asset_date', 'limit' => '2', 'link' => 'https://example.com/'], $album_a);
+$sizes = function ($atts) use ($parse) {
+    $p = $parse($atts);
+    return [$p['size'], $p['width']];
+};
+gfi_test_check($r, 'width= sets the width of a single photo', $sizes(['asset' => $album_a, 'width' => '600']) === [200, 600]);
+gfi_test_check($r, 'size= still sets it when width= is not given', $sizes(['asset' => $album_a, 'size' => '600']) === [200, 600]);
+gfi_test_check($r, 'width= wins over size=', $sizes(['asset' => $album_a, 'size' => '600', 'width' => '800']) === [200, 800]);
+gfi_test_check($r, 'width= up to 1200', $sizes(['asset' => $album_a, 'width' => '1300'])[1] === 200);
+gfi_test_check($r, 'thumbnail size= stays 100–500', $sizes(['album' => $album_a, 'size' => '600'])[0] === 200 && $sizes(['album' => $album_a, 'size' => '300'])[0] === 300);
+
+$opened = $parse(['albums' => $album_a, 'show' => 'album_name', 'detail_show' => 'asset_date', 'limit' => '2', 'link' => 'https://example.com/'], $album_a);
 gfi_test_check($r, 'album opened from overview uses detail_show', array_values($opened['show']) === ['asset_date'], wp_json_encode($opened['show']));
 gfi_test_check($r, 'album opened from overview shows all photos', $opened['limit'] === 0);
 gfi_test_check($r, 'album opened from overview uses the lightbox', $opened['link_type'] === 'lightbox');
-gfi_test_check($r, 'empty detail_show shows no text', $parse(['detail_show' => '', 'show' => 'gallery_name'], $album_a)['show'] === []);
+gfi_test_check($r, 'empty detail_show shows no text', $parse(['detail_show' => '', 'show' => 'album_name'], $album_a)['show'] === []);
+gfi_test_check($r, 'detail_show accepts the old names too', $parse(['detail_show' => 'gallery_description'], $album_a)['show'] === ['album_description']);
 
 gfi_test_check($r, 'URL album outside albums= is ignored', $parse(['albums' => $album_a], $album_b)['album'] === '');
 gfi_test_check($r, 'URL album never overrides album=', $parse(['album' => $album_a], $album_b)['album'] === $album_a);
@@ -43,6 +56,48 @@ gfi_test_check($r, 'link URL is a custom link', $link['link_type'] === 'custom' 
 gfi_test_check($r, 'link_target="same" has no target attribute', $link['link_target_attr'] === '');
 gfi_test_check($r, 'link_target defaults to a new tab', strpos($parse(['link' => 'https://example.com/'])['link_target_attr'], '_blank') !== false);
 gfi_test_check($r, 'unknown link value falls back to lightbox', $parse(['link' => 'javascript:alert(1)'])['link_type'] === 'lightbox');
+
+// --- Version numbers -------------------------------------------------------------------
+
+$plugin_dir = dirname(GALLERY_FOR_IMMICH_FILE);
+$header_version = get_file_data(GALLERY_FOR_IMMICH_FILE, ['Version' => 'Version'])['Version'];
+$block_version = json_decode(file_get_contents($plugin_dir . '/block.json'), true)['version'] ?? '';
+$package_version = json_decode(file_get_contents($plugin_dir . '/package.json'), true)['version'] ?? '';
+preg_match('/^Stable tag:\s*(\S+)/m', file_get_contents($plugin_dir . '/readme.txt'), $stable);
+gfi_test_check($r, 'block.json, package.json and readme.txt carry the plugin version',
+    $block_version === $header_version && $package_version === $header_version && ($stable[1] ?? '') === $header_version,
+    "header $header_version, block.json $block_version, package.json $package_version, Stable tag " . ($stable[1] ?? '?'));
+
+// --- Settings ------------------------------------------------------------------------
+
+// The API key field is always empty on the settings page, so saving must keep the saved key.
+if (!function_exists('add_settings_error')) {
+    require_once ABSPATH . 'wp-admin/includes/template.php';
+}
+$saved_key = Gallery_For_Immich::options()['api_key'] ?? '';
+$sanitize = function ($key) {
+    return gfi_test_call('sanitize_settings', ['server_url' => 'https://immich.example.com', 'api_key' => $key])['api_key'] ?? '';
+};
+gfi_test_check($r, 'settings: an empty API key field keeps the saved key', $saved_key !== '' && $sanitize('') === $saved_key);
+gfi_test_check($r, 'settings: a refused API key keeps the saved key', $sanitize('not a key!') === $saved_key);
+gfi_test_check($r, 'settings: a new API key replaces the saved key', $sanitize(' newKey_123 ') === 'newKey_123');
+
+ob_start();
+gfi_test_call('field_api_key');
+$key_field = ob_get_clean();
+gfi_test_check($r, 'settings: the API key field does not hold the saved key', strpos($key_field, $saved_key) === false && strpos($key_field, 'value=""') !== false, $key_field);
+
+// Without a saved key the field says where to get one.
+$no_key = function ($options) {
+    unset($options['api_key']);
+    return $options;
+};
+add_filter('option_gallery_for_immich_settings', $no_key);
+ob_start();
+gfi_test_call('field_api_key');
+$empty_field = ob_get_clean();
+remove_filter('option_gallery_for_immich_settings', $no_key);
+gfi_test_check($r, 'settings: without a saved key the field says where to find one', strpos($empty_field, 'Account Settings &gt; API Keys') !== false, $empty_field);
 
 // --- Signatures ----------------------------------------------------------------------
 
@@ -226,9 +281,11 @@ gfi_test_check($r, 'unknown album: administrators also see the Immich error', st
 $api_key = get_option('gallery_for_immich_settings')['api_key'] ?? '';
 $albums  = gfi_test_call('get_albums');
 $first   = '';
+$first_asset = '';
 foreach ((array) $albums as $album) {
     if (!empty($album['albumThumbnailAssetId'])) {
         $first = $album['id'];
+        $first_asset = $album['albumThumbnailAssetId'];
         break;
     }
 }
@@ -239,5 +296,62 @@ wp_print_scripts();
 wp_print_styles();
 $pages_html .= ob_get_clean();
 gfi_test_check($r, 'the API key is not in the page source', $api_key !== '' && strpos($pages_html, 'gallery_for_immich_proxy') !== false && strpos($pages_html, $api_key) === false);
+
+// --- Markup ---------------------------------------------------------------------------------
+
+$markup = [
+    'overview' => do_shortcode('[gallery_for_immich show="album_name,album_description"]'),
+    'photo'    => $first ? do_shortcode('[gallery_for_immich asset="' . $first_asset . '" width="500" show="asset_date"]') : '',
+    'album'    => $first ? do_shortcode('[gallery_for_immich album="' . $first . '" show="gallery_name,asset_date,asset_description" size="300" title_size="20"]') : '',
+];
+foreach ($markup as $what => $html) {
+    gfi_test_check($r, "$what: renders photos", preg_match('/class="immich-(thumb|image)"/', $html) === 1, substr($html, 0, 300));
+    preg_match_all('/style="([^"]*)"/', $html, $styles);
+    $inline = array_filter($styles[1], function ($style) {
+        return !preg_match('/^(--immich-[a-z-]+:\d+px;)+$/', $style);
+    });
+    gfi_test_check($r, "$what: no inline styles, only size properties", !$inline, implode(' | ', $inline));
+    preg_match_all('/<img [^>]*>/', $html, $imgs);
+    $incomplete = array_filter($imgs[0], function ($img) {
+        return !preg_match('/ alt="[^"]*"/', $img) || !preg_match('/ width="\d+" height="\d+"/', $img);
+    });
+    gfi_test_check($r, "$what: every image has alt, width and height", $imgs[0] && !$incomplete, implode(' | ', array_slice($incomplete, 0, 2)));
+}
+gfi_test_check($r, 'photo: width= becomes --immich-width', strpos($markup['photo'], 'style="--immich-width:500px;"') !== false, substr($markup['photo'], 0, 200));
+gfi_test_check($r, 'album: a changed size becomes a custom property', strpos($markup['album'], 'style="--immich-size:300px;--immich-title-size:20px;"') !== false);
+gfi_test_check($r, 'album: thumbnails are as large as the size', strpos($markup['album'], 'width="300" height="300"') !== false);
+gfi_test_check($r, 'overview: default sizes add no style attribute', strpos($markup['overview'], 'style=') === false);
+gfi_test_check($r, 'overview: album thumbnails have the album name as alt',
+    preg_match('/<img class="immich-thumb"[^>]* alt="([^"]+)"/', $markup['overview'], $m) === 1, substr($markup['overview'], 0, 300));
+
+// Albums without a description get no empty description element; album links use
+// add_query_arg(), so they also work with plain permalinks (?page_id=5&gallery_for_immich=…).
+$mock_albums = function ($pre, $args, $url) use ($album_a, $album_b) {
+    if (!preg_match('#/api/albums$#', $url)) {
+        return $pre;
+    }
+    $albums = [
+        ['id' => $album_a, 'albumName' => 'With', 'description' => 'A description', 'albumThumbnailAssetId' => $album_a, 'endDate' => '2026-01-02', 'updatedAt' => ''],
+        ['id' => $album_b, 'albumName' => 'Without', 'description' => '', 'albumThumbnailAssetId' => $album_b, 'endDate' => '2026-01-01', 'updatedAt' => ''],
+    ];
+    return ['headers' => [], 'body' => wp_json_encode($albums), 'response' => ['code' => 200, 'message' => 'OK'], 'cookies' => []];
+};
+add_filter('pre_http_request', $mock_albums, 10, 3);
+gfi_test_call('clear_cache');
+$plain_page = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'GFI unit links']);
+global $wp_rewrite;
+$saved_structure = get_option('permalink_structure');
+$wp_rewrite->set_permalink_structure('');
+$GLOBALS['post'] = get_post($plain_page);
+setup_postdata($GLOBALS['post']);
+$described = do_shortcode('[gallery_for_immich show="gallery_name,gallery_description"]'); // old names
+wp_reset_postdata();
+$wp_rewrite->set_permalink_structure($saved_structure);
+wp_delete_post($plain_page, true);
+remove_filter('pre_http_request', $mock_albums, 10);
+gfi_test_call('clear_cache');
+gfi_test_check($r, 'an album description is shown', substr_count($described, 'class="immich-album-description"') === 1, $described);
+gfi_test_check($r, 'an album without description gets no empty element', strpos($described, '<div class="immich-album-description"></div>') === false);
+gfi_test_check($r, 'album links work with plain permalinks', preg_match('/\?page_id=\d+&#038;gallery_for_immich=/', $described) === 1, $described);
 
 gfi_test_output(['results' => $r]);

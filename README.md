@@ -29,6 +29,8 @@ A simple way to display galleries without uploading images manually.
 
 ## 📦 Installation
 
+Requires WordPress 6.3 or later and PHP 7.4 or later.
+
 ### From WordPress.org (Recommended)
 
 1. In WordPress, go to **Plugins > Add New**
@@ -63,7 +65,7 @@ A simple way to display galleries without uploading images manually.
 1. In WordPress, go to **Settings > Gallery for Immich** and enter:
    - Your Immich server URL (e.g., `https://immich.example.com`)
    - The API key you just created
-1. Save the settings
+1. Save the settings. The key is not shown again: the field stays empty, and leaving it empty keeps the saved key. To change the key, paste a new one.
 
 ### Video playback modes
 
@@ -115,7 +117,8 @@ The easiest way to add an Immich gallery is through the Gutenberg block editor:
    - **Multiple albums** - Show a curated selection of albums
    - **Single photo** - Display a single image
 3. Configure display options in the sidebar:
-   - **Show options**: Choose what to display (defaults: gallery name, asset description). For album overviews, turn off **Same on album page** to choose different texts for the page that opens when an album is clicked
+   - **Album**: In **Single album**, type part of an album name or a date to find it; in **Multiple albums**, search the list and tick albums. Both list the newest albums first; the list in **Multiple albums** can also be sorted A–Z
+   - **Show options**: Choose what to display (defaults: album name, asset description). For album overviews, turn off **Same on album page** to choose different texts for the page that opens when an album is clicked
    - **Sort order**: Control the sorting of albums/photos
    - **Maximum number** (albums/photos): Limit how many are shown, taking the first ones in sort order or a random selection
    - **Thumbnail size** (albums) / **Max width** (single photo): Adjust size (default: 200px)
@@ -191,22 +194,24 @@ Available `link_target` values:
 **Customize display options:**
 
 ```text
-[gallery_for_immich show="gallery_name,asset_description"]
+[gallery_for_immich show="album_name,asset_description"]
 ```
 
 Available show options (no defaults - must be explicitly specified):
 
-- `gallery_name` - Show the name of the album
-- `gallery_description` - Show description of the album
+- `album_name` - Show the name of the album
+- `album_description` - Show description of the album
 - `asset_description` - Show description of photo/video
 - `asset_date` - Show date the photo/video was taken
+
+Before 0.11 the album options were called `gallery_name` and `gallery_description`; those names keep working.
 
 **Note:** If the `show` parameter is not specified, only thumbnails are displayed without any text.
 
 **Different texts on the album page:**
 
 ```text
-[gallery_for_immich show="gallery_name" detail_show="gallery_name,gallery_description,asset_date"]
+[gallery_for_immich show="album_name" detail_show="album_name,album_description,asset_date"]
 ```
 
 When a visitor clicks an album in an overview, the album opens on the same page with the same `show` options. `detail_show` sets different options for that album page — here the overview shows only album names, and the album page adds the description and photo dates. It takes the same values as `show`; `detail_show=""` shows no text on the album page. Without `detail_show`, `show` applies to both.
@@ -215,11 +220,13 @@ When a visitor clicks an album in an overview, the album opens on the same page 
 
 ```text
 [gallery_for_immich size="300" title_size="18" description_size="15" date_size="12"]
+[gallery_for_immich asset=3c874076-ba9e-410a-8501-ef3cca897bcd width="600"]
 ```
 
 Size options:
 
-- `size` - Thumbnail size in pixels for albums (100–500, default: 200); max-width in pixels for single photos (100–1200, default: 200)
+- `size` - Thumbnail size in pixels for albums (100–500, default: 200)
+- `width` - Maximum width in pixels of a single photo (100–1200, default: 200). Before 0.11 this was `size`, which still works for single photos when `width` is not given.
 - `title_size` - Title font size (10-30, default: 16)
 - `description_size` - Description font size (10-30, default: 14)
 - `date_size` - Date font size (10-30, default: 13)
@@ -265,6 +272,30 @@ The `link` and `link_target` attributes also work for albums, with the same valu
 
 A custom URL applies to every photo in the album. `link` does not affect album overviews, and an album opened from an overview always uses the lightbox.
 
+### Styling with your theme
+
+Galleries have no inline styles, so a theme or the **Additional CSS** of the Customizer can change every part without `!important`. The plugin's rules use one or two classes each.
+
+| Class | Element |
+|---|---|
+| `immich-gallery` | Outer element of every gallery, with `immich-album-overview`, `immich-album-page` or `immich-single-photo` |
+| `immich-grid` | The grid of albums or photos; `immich-album-grid` for photos |
+| `immich-album` | One album in an overview, with `immich-album-text` around its name and description |
+| `immich-photo` | One photo, with `immich-align-left`, `-right` or `-center` for an aligned single photo |
+| `immich-thumb`, `immich-image` | A thumbnail in a grid; the image of a single photo |
+| `immich-album-title`, `immich-album-description` | Album name and description |
+| `immich-date`, `immich-description` | Date and description of a photo |
+| `immich-back` | The "Return to gallery" link |
+
+Sizes from the shortcode or block reach the stylesheet as CSS custom properties: `--immich-size`, `--immich-width`, `--immich-title-size`, `--immich-description-size` and `--immich-date-size`. You can set them yourself as well, for every gallery that uses the default size:
+
+```css
+.immich-gallery { --immich-size: 240px; }
+.immich-album-grid .immich-photo { border-radius: 0; box-shadow: none; }
+```
+
+The lightbox scripts and styles are only loaded on pages with a gallery.
+
 ## Examples
 
 Sort albums alphabetically:
@@ -286,6 +317,23 @@ Use the shortcode below to display just one photo:
 ```
 
 ## 📋 Changelog
+
+### 0.11.0
+
+- Tested against WordPress 7.1.5 and Immich v3.4.2.
+- Requires WordPress 6.3 or later (was 5.8).
+- Changed: galleries no longer carry inline styles. Every part has a CSS class, and sizes from the shortcode or block reach the stylesheet as custom properties (`--immich-size`, `--immich-width`, …), so a theme can restyle a gallery without `!important`. See *Styling with your theme*. If you styled galleries with your own CSS, check that it still applies.
+- Changed: the `show` values are now called `album_name` and `album_description`, and the width of a single photo is set with `width=`. The old `gallery_name`, `gallery_description` and `size=` on a single photo keep working.
+- Improved: in the block editor, a single album is picked from a list you can search by name or date, newest albums first. For multiple albums there is a search field and a newest first / A–Z order for the list. Clearer labels, and the block has its own icon.
+- Improved: the lightbox scripts and styles only load on pages with a gallery, and no longer need jQuery.
+- Improved: every image has `alt`, `width` and `height`, so the page no longer jumps while photos load. A photo without a description no longer leaves an empty element.
+- Improved: videos in the lightbox start and stop on the lightbox's own events instead of a timer. All videos play in one shared video element, so on an iPhone the next video starts by itself when you swipe to it.
+- Fix: a portrait video ran off the screen in the lightbox.
+- Fix: after a click on a video control, such as the sound button, the arrow keys no longer moved through the album.
+- Fix: album links in an overview did not work with plain permalinks.
+- Fix: the block was registered twice in the editor, which gave a warning in the browser console.
+- Security: the temporary Immich shared links for videos no longer give access to the video's location, place name and original file path.
+- Security: the settings page no longer puts the API key in the page source. The field stays empty; leaving it empty keeps the saved key.
 
 ### 0.10.0
 

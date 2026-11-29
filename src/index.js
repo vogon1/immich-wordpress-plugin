@@ -1,24 +1,38 @@
 import { registerBlockType } from '@wordpress/blocks';
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
-import { PanelBody, SelectControl, CheckboxControl, RadioControl, RangeControl, TextControl, ToggleControl } from '@wordpress/components';
-import { useState, useEffect } from '@wordpress/element';
+import { PanelBody, SelectControl, CheckboxControl, ComboboxControl, RadioControl, RangeControl, SearchControl, TextControl, ToggleControl } from '@wordpress/components';
+import { useState, useEffect, useMemo } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
+import icon from './icon';
+
+// Names of show= values before 0.11; blocks saved then are read with the new names.
+const SHOW_ALIASES = { gallery_name: 'album_name', gallery_description: 'album_description' };
+const normalizeShow = (list) => Array.isArray(list)
+	? [...new Set(list.map(value => SHOW_ALIASES[value] || value))]
+	: list;
 
 const Edit = ({ attributes, setAttributes }) => {
-	const { mode, album, albums, asset, show, order, size, title_size, description_size, date_size } = attributes;
+	const { mode, album, albums, asset, order, size, title_size, description_size, date_size } = attributes;
+	const show = normalizeShow(attributes.show) || [];
+	// Before 0.11 a single photo used size= for its width.
+	const width = attributes.width || size || 200;
 	const link     = attributes.link     || 'lightbox';
 	const link_url = attributes.link_url || '';
 	const link_target = attributes.link_target || 'new';
 	const limit = attributes.limit || 0;
 	const pick  = attributes.pick  || 'first';
 	// undefined = album pages opened from the overview use `show` as well.
-	const detail_show = attributes.detail_show;
+	const detail_show = normalizeShow(attributes.detail_show);
 	const hasAlbumPages = mode === 'overview' || mode === 'multiple';
 	const blockProps = useBlockProps();
 	
 	const [availableAlbums, setAvailableAlbums] = useState([]);
 	const [loading, setLoading] = useState(true);
+	// How the album lists in the sidebar are sorted, and the search in "Multiple albums".
+	// Only for this editing session; nothing is saved in the block.
+	const [albumSort, setAlbumSort] = useState('date_desc');
+	const [albumSearch, setAlbumSearch] = useState('');
 	
 	// Fetch albums from REST API
 	useEffect(() => {
@@ -59,7 +73,11 @@ const Edit = ({ attributes, setAttributes }) => {
 			shortcode += ` order="${order}"`;
 		}
 		
-		if (size && size !== 200) {
+		if (mode === 'asset') {
+			if (width !== 200) {
+				shortcode += ` width="${width}"`;
+			}
+		} else if (size && size !== 200) {
 			shortcode += ` size="${size}"`;
 		}
 		
@@ -104,19 +122,65 @@ const Edit = ({ attributes, setAttributes }) => {
 		return shortcode;
 	};
 	
-	const albumOptions = [
-		{ label: __('Select an album...', 'gallery-for-immich'), value: '' },
-		...availableAlbums
-			.sort((a, b) => a.name.localeCompare(b.name))
-			.map(albumItem => ({
-				label: albumItem.name,
-				value: albumItem.id
-			}))
-	];
+	// Sorted copies: sorting the state array itself would change it behind React's back.
+	const sortAlbums = (how) => {
+		const list = [...availableAlbums];
+		if (how === 'name_asc') {
+			list.sort((a, b) => a.name.localeCompare(b.name));
+		} else {
+			// Newest first by the date of the album's newest photo; albums without one go last.
+			list.sort((a, b) => (b.endDate || '').localeCompare(a.endDate || '') || a.name.localeCompare(b.name));
+		}
+		return list;
+	};
+	// "Multiple albums": in the order chosen above the list.
+	const sortedAlbums = useMemo(() => sortAlbums(albumSort), [availableAlbums, albumSort]);
+	// "Single album": always newest first; typing searches by name.
+	const newestAlbums = useMemo(() => sortAlbums('date_desc'), [availableAlbums]);
+
+	// The date is part of the label, so the search finds a year or month too.
+	const albumLabel = (albumItem) => albumItem.endDate
+		? `${albumItem.name} (${albumItem.endDate.substring(0, 10)})`
+		: albumItem.name;
+
+	const albumOptions = newestAlbums.map(albumItem => ({
+		label: albumLabel(albumItem),
+		value: albumItem.id
+	}));
+
+	// "Multiple albums": the selected albums first, in their order on the page, then the others
+	// that match the search.
+	const search = albumSearch.trim().toLowerCase();
+	const selectedAlbums = albums
+		.map(id => availableAlbums.find(albumItem => albumItem.id === id))
+		.filter(Boolean);
+	const otherAlbums = sortedAlbums.filter(albumItem =>
+		!albums.includes(albumItem.id) && (!search || albumLabel(albumItem).toLowerCase().includes(search))
+	);
+
+	// Between choosing the album(s) and the settings for the page.
+	const separator = (
+		<hr style={{ margin: '16px 0 0', border: 0, borderTop: '1px solid #e0e0e0' }} />
+	);
+
+	const albumSortControl = (
+		<SelectControl
+			label={__('Order of this list', 'gallery-for-immich')}
+			help={__('Only for finding an album here; it does not change the page.', 'gallery-for-immich')}
+			value={albumSort}
+			options={[
+				{ label: __('Newest first', 'gallery-for-immich'), value: 'date_desc' },
+				{ label: __('A-Z', 'gallery-for-immich'), value: 'name_asc' },
+			]}
+			onChange={setAlbumSort}
+			__next40pxDefaultSize
+			__nextHasNoMarginBottom
+		/>
+	);
 	
 	const showOptions = [
-		{ label: __('Gallery name', 'gallery-for-immich'), value: 'gallery_name' },
-		{ label: __('Gallery description', 'gallery-for-immich'), value: 'gallery_description' },
+		{ label: __('Album name', 'gallery-for-immich'), value: 'album_name' },
+		{ label: __('Album description', 'gallery-for-immich'), value: 'album_description' },
 		{ label: __('Asset date', 'gallery-for-immich'), value: 'asset_date' },
 		{ label: __('Asset description', 'gallery-for-immich'), value: 'asset_description' }
 	];
@@ -232,15 +296,23 @@ const Edit = ({ attributes, setAttributes }) => {
 						help={__('Choose alignment for text wrapping around the photo', 'gallery-for-immich')}
 					/>
 				</>
-				)}					{mode === 'single' && (
-						<SelectControl
+				)}
+				{mode === 'single' && (
+					<div className="gallery-for-immich-album-picker" style={{ marginBottom: '16px' }}>
+						<ComboboxControl
 							label={__('Select Album', 'gallery-for-immich')}
 							value={album}
 							options={albumOptions}
-							onChange={(value) => setAttributes({ album: value })}
-							disabled={loading}
+							onChange={(value) => setAttributes({ album: value || '' })}
+							help={loading
+								? __('Loading albums...', 'gallery-for-immich')
+								: __('Type to search by name or date.', 'gallery-for-immich')}
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
 						/>
-					)}
+						{separator}
+					</div>
+				)}
 
 					
 					{mode === 'multiple' && !loading && availableAlbums.length > 0 && (
@@ -251,20 +323,45 @@ const Edit = ({ attributes, setAttributes }) => {
 							<p style={{ marginTop: 0, fontSize: '12px', color: '#757575' }}>
 								{__('Albums are shown in the order you select them.', 'gallery-for-immich')}
 							</p>
-							{availableAlbums.map(albumItem => (
+							{selectedAlbums.map(albumItem => (
 								<CheckboxControl
 									key={albumItem.id}
-									label={albumItem.name}
-									checked={albums.includes(albumItem.id)}
+									label={albumLabel(albumItem)}
+									checked
 									onChange={(checked) => handleAlbumToggle(albumItem.id, checked)}
+									__nextHasNoMarginBottom
 								/>
 							))}
+							<div style={{ margin: '16px 0' }}>
+								<SearchControl
+									label={__('Search albums', 'gallery-for-immich')}
+									value={albumSearch}
+									onChange={setAlbumSearch}
+									__nextHasNoMarginBottom
+								/>
+							</div>
+							<div style={{ marginBottom: '16px' }}>{albumSortControl}</div>
+							<div className="gallery-for-immich-album-list" style={{ maxHeight: '320px', overflowY: 'auto' }}>
+								{otherAlbums.map(albumItem => (
+									<CheckboxControl
+										key={albumItem.id}
+										label={albumLabel(albumItem)}
+										checked={false}
+										onChange={(checked) => handleAlbumToggle(albumItem.id, checked)}
+										__nextHasNoMarginBottom
+									/>
+								))}
+								{otherAlbums.length === 0 && (
+									<p style={{ fontSize: '12px', color: '#757575' }}>{__('No albums found.', 'gallery-for-immich')}</p>
+								)}
+							</div>
+							<div style={{ marginBottom: '16px' }}>{separator}</div>
 						</div>
 					)}
 					
 					{(mode === 'overview' || mode === 'single') && (
 						<SelectControl
-							label={__('Sort Order', 'gallery-for-immich')}
+							label={mode === 'single' ? __('Order of the photos', 'gallery-for-immich') : __('Order of the albums', 'gallery-for-immich')}
 							value={order}
 							options={orderOptions}
 							onChange={(value) => setAttributes({ order: value })}
@@ -335,8 +432,8 @@ const Edit = ({ attributes, setAttributes }) => {
 				
 				<RangeControl
 					label={mode === 'asset' ? __('Max width', 'gallery-for-immich') : __('Thumbnail Size', 'gallery-for-immich')}
-					value={size || 200}
-					onChange={(value) => setAttributes({ size: value })}
+					value={mode === 'asset' ? width : (size || 200)}
+					onChange={(value) => setAttributes(mode === 'asset' ? { width: value } : { size: value })}
 					min={100}
 					max={mode === 'asset' ? 1200 : 500}
 					step={50}
@@ -502,6 +599,7 @@ const Edit = ({ attributes, setAttributes }) => {
 };
 
 registerBlockType('gallery-for-immich/gallery', {
+	icon,
 	edit: Edit,
 	save: () => null
 });

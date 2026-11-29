@@ -6,7 +6,8 @@
 require __DIR__ . '/bootstrap.php';
 
 $pages = get_posts([
-    'post_type'   => 'any',
+    // 'any' leaves out post types hidden from search, such as the synced pattern (wp_block).
+    'post_type'   => ['page', 'wp_block'],
     'post_status' => 'any',
     'numberposts' => -1,
     'meta_key'    => '_gallery_for_immich_test',

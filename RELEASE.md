@@ -63,8 +63,9 @@ Update the version in **all** of the following files:
 | `gallery-for-immich.php` | `* Version: x.x.x` (plugin header) |
 | `readme.txt` | `Stable tag: x.x.x` |
 | `package.json` | `"version": "x.x.x"` |
+| `block.json` | `"version": "x.x.x"` |
 
-There is no version field in `README.md` — the plugin header and `readme.txt` are authoritative.
+There is no version field in `README.md` — the plugin header and `readme.txt` are authoritative. `npm run test` checks that the four agree.
 
 ## 7. Compile translations
 
@@ -109,7 +110,7 @@ npm run plugin-check
 - runs `wp plugin check` with `--mode=new` (the stricter mode for new submissions), `--include-experimental`, `--severity=1` (also the lowest-severity findings) and the runtime checks (`--require=…/plugin-check/cli.php`); only the AI analysis (`--ai`) is left out, it needs an external API key;
 - always reactivates the development copy and removes the copy afterwards.
 
-There must be no errors. Review every warning: fix it, or make sure it is a known and accepted one. Known since 0.10.0: GLightbox is loaded on every page and without a `defer` strategy (`EnqueuedScriptsScope`, `EnqueuedStylesScope`, `NonBlockingScripts.NoStrategy`); planned for 0.11.0.
+There must be no errors. Review every warning: fix it, or make sure it is a known and accepted one. Since 0.11.0 Plugin Check reports no warnings at all; the GLightbox warnings of 0.10.0 (loaded on every page, no `defer` strategy) were solved by loading the scripts only on pages with a gallery, in the footer.
 
 ## 10. Commit, tag and push
 
